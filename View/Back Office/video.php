@@ -1,15 +1,27 @@
 <?php
 include_once "../../Controller/guideC.php";
-include "../../Model/guide.php";
-
-if (isset($_POST['titre'], $_POST['description'], $_POST['url'], 
-              $_POST['date_creation'])) {
 
 
-$date_creation = new DateTime($_POST['date_creation']);
-$guide=new Guide(null, $_POST['titre'],$_POST['description'],$_POST['url'],$date_creation);
-$GuideController=new GuideController();
-$GuideController->addGuide($guide);
+$searchTerm = '';
+
+// Vérifier si 'search' est définie dans l'URL
+if (isset($_GET['search']) && !empty($_GET['search'])) {
+    $searchTerm = $_GET['search'];  // Récupérer la valeur de 'search'
+}
+
+
+$guideC = new GuideController();
+$list = [];
+
+if (isset($_GET['idCategorie'])) {
+    $idCategorie = $_GET['idCategorie'];
+    $list = $guideC->listGuideByCategory($idCategorie);
+} else {
+    if ($searchTerm) {
+        $list = $guideC->searchGuidesByTitle($searchTerm);
+    } else {
+        $list = $guideC->listGuideWithCategory();
+    }
 }
 ?>
 
@@ -25,10 +37,18 @@ $GuideController->addGuide($guide);
     <div class="container mt-5">
         <h1 class="mb-4">Video Management</h1>
 
-        <!-- Add Button to trigger modal -->
+        <form action="" method="GET" class="mb-4">
+            <div class="input-group">
+                <!-- Valeur de recherche -->
+                <input type="text" name="search" class="form-control" placeholder="Rechercher une vidéo par titre" value="<?= $searchTerm ?>">
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+            </div>
+        </form>
+
+        <!-- Add Button -->
         <div class="mb-3">
-            <a href="ajouter_guide.php">
-            <button class="btn btn-success">Add Video</button>
+            <a href="afficher_categorie.php">
+                <button class="btn btn-success">See Categories</button>
             </a>
         </div>
 
@@ -40,35 +60,30 @@ $GuideController->addGuide($guide);
                 <th>Description</th>
                 <th>URL</th>
                 <th>Date Creation</th>
+                <th>Catégorie</th>
+                <th>Actions</th>
             </tr>
 
-            <?php
-            include_once "../../Controller/guideC.php";
-
-
-            $guideC=new GuideController();
-            $list=$guideC->listGuide();
-            foreach ($list as $guide) {
-                echo "<tr>
-                        <td>" . $guide['id'] . "</td>
-                        <td>" . $guide['titre'] . "</td>
-                        <td>" . $guide['description'] . "</td>
-                        <td><a href='" . $guide['url'] . "'>Voir le guide</a></td>
-                        <td>" . $guide['date_creation'] . "</td>
-                        <td>
-                            
-                            <form action='update_guide.php' method='POST'>
-                            <input type='hidden' name='id' value='". $guide['id']. "'/>
-                            <button class='btn btn-primary btn-sm'>Edit</button>
-                            </form>
-                            <form action='delete_guide.php' method='POST'>
-                            <input type='hidden' name='id' value='" . $guide['id']. "'/>
-                            <button class='btn btn-danger btn-sm'>Delete</button>
-                            </form>
-                        </td>
-                      </tr>";
-            }
-            ?>
+            <?php foreach ($list as $guide): ?>
+                <tr>
+                    <td><?= $guide['id'] ?></td>
+                    <td><?= $guide['titre'] ?></td>
+                    <td><?= $guide['description'] ?></td>
+                    <td><a href="<?= $guide['url'] ?>">Voir le guide</a></td>
+                    <td><?= $guide['date_creation'] ?></td>
+                    <td><?= $guide['nomCategorie'] ?></td>
+                    <td>
+                        <form action="update_guide.php" method="POST">
+                            <input type="hidden" name="id" value="<?= $guide['id'] ?>" />
+                            <button class="btn btn-primary btn-sm">Edit</button>
+                        </form>
+                        <form action="delete_guide.php" method="POST">
+                            <input type="hidden" name="id" value="<?= $guide['id'] ?>" />
+                            <button class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
         </table>
     </div>
 

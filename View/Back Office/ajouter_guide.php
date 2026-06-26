@@ -9,6 +9,7 @@
     <body>
 
     <form id="addGuide" action="" method="POST">
+    <input type="hidden" name="idCategorie" value="<?php echo $_GET['idCategorie']; ?>">
         <div class="mb-3">
             <label for="videoTitle" class="form-label">Video Title</label>
             <input type="text" class="form-control" name="titre" id="titre">
@@ -46,23 +47,22 @@
 
     $error = "";
 
-$guide= null;
-// create an instance of the controller
+$guide=null;
 $guideController=new GuideController();
 
 
 if (
-    isset($_POST["titre"])  && $_POST["description"] && $_POST["url"] && $_POST["date_creation"]) {
+    isset($_POST["titre"])  && $_POST["description"] && $_POST["url"] && $_POST["date_creation"] && $_POST["idCategorie"]) {
     if (
-        !empty($_POST["titre"])  && !empty($_POST["description"]) && !empty($_POST["url"]) && !empty($_POST["date_creation"])
+        !empty($_POST["titre"])  && !empty($_POST["description"]) && !empty($_POST["url"]) && !empty($_POST["date_creation"] && !empty($_POST["idCategorie"]))
     
     ) {
-        $guide=new Guide(null, $_POST['titre'], $_POST['description'], $_POST['url'], new DateTime($_POST['departure_date']));
+        $guide=new Guide(null, $_POST['titre'], $_POST['description'], $_POST['url'], new DateTime($_POST['date_creation']), (int) $_POST['idCategorie']);
         //
             
         $guideController->addGuide($guide);
 
-        header('Location:video.php');
+        header('Location:afficher_categorie.php');
     } else
         $error = "Missing information";
 }

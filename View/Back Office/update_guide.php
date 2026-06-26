@@ -12,15 +12,15 @@ $guideController=new GuideController();
 
 
 if (
-    isset($_POST["titre"])  && $_POST["description"] && $_POST["url"] && $_POST["date_creation"]) {
+    isset($_POST["titre"])  && $_POST["description"] && $_POST["url"] && $_POST["date_creation"] && $_POST["idCategorie"]) {
     if (
-        !empty($_POST["titre"])  && !empty($_POST["description"]) && !empty($_POST["url"]) && !empty($_POST["date_creation"])) {
-        $guide=new Guide(null, $_POST['titre'], $_POST['description'], $_POST['url'], new DateTime($_POST['date_creation']));
+        !empty($_POST["titre"])  && !empty($_POST["description"]) && !empty($_POST["url"]) && !empty($_POST["date_creation"]) && !empty($_POST["idCategorie"])) {
+        $guide=new Guide(null, $_POST['titre'], $_POST['description'], $_POST['url'], new DateTime($_POST['date_creation']), $_POST['idCategorie']);
         //
         
         $guideController->updateGuide($guide, $_POST['id']);
 
-       header('Location:video.php');
+       header('Location:afficher_categorie.php');
     } else
         $error="Missing information";
 }
@@ -70,6 +70,23 @@ if (
             <input type="date" class="form-control" name="date_creation" id="date_creation" value="<?php echo $guide['date_creation'] ?>">
             <p id="result4"></p>
         </div>
+        <div class="mb-3">
+        <label for="categorie" class="form-label">Category</label>
+        <select name="idCategorie" id="categorie" class="form-control">
+            <?php
+            include_once "../../Controller/categorieC.php";
+            $categorieC=new CategorieController();
+            $categories=$categorieC->listCategorie();
+            foreach ($categories as $categorie) {
+                $selected = '';
+                if ($guide['idCategorie'] == $categorie['idCategorie']) {
+                    $selected = 'selected';
+                }
+                echo '<option value="' . $categorie['idCategorie'] . '" ' . $selected . '>' . $categorie['nomCategorie'] . '</option>';
+            }
+            ?>
+        </select>
+    </div>
         <button type="submit" class="btn btn-success">Add Video</button>
         <a href="video.php" class="btn btn-success">Go to Videos</a>
     </form>

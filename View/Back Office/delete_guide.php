@@ -2,6 +2,6 @@
 include_once "../../Controller/guideC.php";
     $guideController=new GuideController();
     $guideController->deleteGuide($_POST["id"]);
-    header('Location: video.php');
+    header('Location: afficher_categorie.php');
 
 ?>

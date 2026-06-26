@@ -210,6 +210,7 @@
                 <th>Description</th>
                 <th>URL</th>
                 <th>Date Creation</th>
+                <th>Catégorie</th>
             </tr>
 
             <?php
@@ -217,13 +218,14 @@
 
 
             $guideC=new GuideController();
-            $list=$guideC->listGuide();
+            $list=$guideC->listGuideWithCategory();
             foreach ($list as $guide) {
                 echo "<tr>
                         <td>" . $guide['titre'] . "</td>
                         <td>" . $guide['description'] . "</td>
                         <td><a href='" . $guide['url'] . "'>Voir le guide</a></td>
                         <td>" . $guide['date_creation'] . "</td>
+                        <td>" . $guide['nomCategorie'] . "</td>
                       </tr>";
             }
             ?>

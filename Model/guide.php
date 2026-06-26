@@ -5,14 +5,16 @@ class Guide{
     private string $description;
     private string $url;
     private DateTime $date_creation;
+    private int $idCategorie;
 
-    public function __construct($id, $titre, $description, $url, $date_creation)
+    public function __construct($id, $titre, $description, $url, $date_creation, $idCategorie)
     {
         $this->id=$id;
         $this->titre=$titre;
         $this->description=$description;
         $this->url=$url;
         $this->date_creation=$date_creation;
+        $this->idCategorie=$idCategorie;
     }
     
     public function setId($id)
@@ -55,5 +57,16 @@ class Guide{
     {
         return $this->date_creation;
     }
+    public function setIdCategorie($idCategorie)
+    {
+        $this->idCategorie=$idCategorie;
+    }
+    public function getIdCategorie()
+    {
+        return $this->idCategorie;
+    }
+
 
 }
+
+?>
